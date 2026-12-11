@@ -1,15 +1,12 @@
 //! Zed extension for the Fai programming language.
 //!
-//! Launches `fai lsp --project <worktree-root>` over stdio and provides
-//! initialization options and syntax-highlighted completion/symbol labels.
-//! Tree-sitter grammar support is bundled provisionally in `grammar/` until an
-//! official `tree-sitter-fai` grammar lands in Fai itself.
+//! Launches `fai lsp --project <worktree-root>` over stdio, forwards
+//! `initializationOptions` (`examples`), and formats completion and symbol
+//! labels. Tree-sitter grammar support is bundled provisionally in `grammar/`
+//! until an official `tree-sitter-fai` grammar lands in Fai itself.
 
 use zed_extension_api::{
-    self as zed,
-    serde_json::Value,
-    settings::LspSettings,
-    LanguageServerInstallationStatus,
+    self as zed, serde_json::Value, settings::LspSettings, LanguageServerInstallationStatus,
 };
 
 mod config;
@@ -43,7 +40,7 @@ impl zed::Extension for FaiExtension {
             None => match worktree.which("fai") {
                 Some(path) => path,
                 None => {
-                    let message = "fai executable not found in PATH; install fai or set lsp.fai-lsp.binary.path".to_string();
+                    let message = "fai executable not found on PATH; install Fai (or set lsp.fai-lsp.binary.path in Zed settings)".to_string();
                     zed::set_language_server_installation_status(
                         language_server_id,
                         &LanguageServerInstallationStatus::Failed(message.clone()),
@@ -53,9 +50,13 @@ impl zed::Extension for FaiExtension {
             },
         };
 
-        let args = config::build_lsp_args(&worktree.root_path(), &launch.extra_args);
-        let mut env = worktree.shell_env();
-        env.extend(launch.env);
+        zed::set_language_server_installation_status(
+            language_server_id,
+            &LanguageServerInstallationStatus::None,
+        );
+
+        let args = config::build_lsp_args(&worktree.root_path(), launch.flags, &launch.extra_args);
+        let env = config::merge_env(worktree.shell_env(), launch.env);
 
         Ok(zed::Command { command, args, env })
     }

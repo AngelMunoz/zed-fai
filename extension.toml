@@ -10,6 +10,11 @@ repository = "https://github.com/fai-lang/zed-fai"
 binary_path = { type = "string", optional = true, description = "Custom path to the fai executable (defaults to searching PATH)" }
 extra_args = { type = "array", items = "string", default = [], description = "Additional arguments passed to `fai lsp`" }
 examples = { type = "boolean", default = true, description = "Evaluate closed `example` contracts on save (initializationOptions.examples)" }
+no_local = { type = "boolean", default = false, description = "Pass `--no-local` to ignore personal `fai.local.toml` overrides" }
+locked = { type = "boolean", default = false, description = "Pass `--locked` to require a valid lock graph without updates" }
+offline = { type = "boolean", default = false, description = "Pass `--offline` to use only cached dependency sources" }
+frozen = { type = "boolean", default = false, description = "Pass `--frozen` (combines `--locked` and `--offline`)" }
+no_vendor = { type = "boolean", default = false, description = "Pass `--no-vendor` to bypass the configured vendor directory" }
 
 [language_servers.fai-lsp]
 name = "fai-lsp"
@@ -17,9 +22,10 @@ languages = ["Fai"]
 
 # PROVISIONAL: Tree-sitter grammar currently lives in this repo's `grammar/`
 # subdirectory until an official `tree-sitter-fai` grammar lands in Fai itself.
-# Replace `repository`/`commit` (and drop `path` if standalone) once upstream
-# Tree-sitter support is available.
+# Currently pointed at the local checkout (`file:///E:/zed-fai`) for immediate
+# Zed dev-extension testing; swap `repository` to the published GitHub URL once
+# pushed (and to upstream `tree-sitter-fai` once it lands in Fai).
 [grammars.fai]
-repository = "https://github.com/fai-lang/zed-fai"
-commit = "0000000000000000000000000000000000000000"
+repository = "file:///E:/zed-fai"
+commit = "37a754557f064df3f710271f3e69aaada285cc08"
 path = "grammar"

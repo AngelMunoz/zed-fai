@@ -38,7 +38,7 @@ In Zed's `settings.json` (or `.zed/settings.json`):
 }
 ```
 
-You can also set `binary_path`, `extra_args`, or `examples` under `lsp.fai-lsp.settings` (bootstrap keys are stripped before forwarding `initialization_options` to `fai lsp`).
+You can also set `binary_path`, `extra_args`, `examples`, `no_local`, `locked`, `offline`, `frozen`, or `no_vendor` under `lsp.fai-lsp.settings` (bootstrap and CLI flag keys are consumed by the extension and never forwarded inside `initialization_options`).
 
 ## Local Development
 
@@ -68,8 +68,11 @@ Get-ChildItem -Recurse E:\fai\samples -Filter *.fai | ForEach-Object {
 
 ### 3. Loading in Zed
 
-1. Commit your grammar changes and update `[grammars.fai]` in `extension.toml` (for local-only testing before pushing, point `repository` at `file:///E:/zed-fai` and set `commit` to `git rev-parse HEAD`).
-2. In Zed, open the Extensions view and run **Install Dev Extension**, selecting this directory.
+`extension.toml` is already pinned to this local checkout (`file:///E:/zed-fai`) for immediate local testing (switch `[grammars.fai].repository` to your remote URL before publishing).
+
+1. In Zed, open the Extensions view and run **Install Dev Extension**, selecting `E:\zed-fai`.
+2. Ensure `fai` is on your `PATH` or configure `lsp.fai-lsp.binary.path` in Zed's `settings.json`.
+3. If you later edit `grammar/`, commit the grammar changes (including regenerated `grammar/src/parser.c`) and update `[grammars.fai].commit` in `extension.toml`.
 
 ## Notes on `fai lsp`
 
