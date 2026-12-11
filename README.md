@@ -1,6 +1,6 @@
 # Fai for Zed
 
-Language support for [Fai](https://github.com/fai-lang/fai) in [Zed](https://zed.dev/), backed by `fai lsp` and a bundled Tree-sitter grammar.
+Language support for [Fai](https://github.com/Krzysztof-Cieslak/fai) in [Zed](https://zed.dev/), backed by `fai lsp` and a bundled Tree-sitter grammar.
 
 > [!NOTE]
 > **Provisional Tree-sitter support:** Fai does not yet ship an official Tree-sitter grammar upstream (the compiler's hand-written `fai-syntax` crate is the single source of truth, and VS Code currently uses a TextMate grammar). The grammar in [`grammar/`](grammar/README.md) is **provisional** so Zed can provide syntax highlighting, indentation, brackets, outlines, text objects, and runnables today. Once an official `tree-sitter-fai` lands in Fai itself, `[grammars.fai]` in [`extension.toml`](extension.toml) will switch to pin the upstream grammar directly and `grammar/` can be retired.
@@ -68,11 +68,11 @@ Get-ChildItem -Recurse E:\fai\samples -Filter *.fai | ForEach-Object {
 
 ### 3. Loading in Zed
 
-`extension.toml` is already pinned to this local checkout (`file:///E:/zed-fai`) for immediate local testing (switch `[grammars.fai].repository` to your remote URL before publishing).
+`extension.toml` pins `[grammars.fai]` to `https://github.com/AngelMunoz/zed-fai` (`path = "grammar"`).
 
 1. In Zed, open the Extensions view and run **Install Dev Extension**, selecting `E:\zed-fai`.
 2. Ensure `fai` is on your `PATH` or configure `lsp.fai-lsp.binary.path` in Zed's `settings.json`.
-3. If you later edit `grammar/`, commit the grammar changes (including regenerated `grammar/src/parser.c`) and update `[grammars.fai].commit` in `extension.toml`.
+3. If you later edit `grammar/`, commit and push the grammar changes (including regenerated `grammar/src/parser.c`) and update `[grammars.fai].commit` in `extension.toml`.
 
 ## Notes on `fai lsp`
 

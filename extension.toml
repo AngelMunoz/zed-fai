@@ -3,8 +3,8 @@ name = "Fai"
 description = "Fai language support for Zed (LSP + provisional Tree-sitter grammar)"
 version = "0.1.0"
 schema_version = 1
-authors = ["Fai contributors"]
-repository = "https://github.com/fai-lang/zed-fai"
+authors = ["Angel D. Munoz <scythes.lol@gmail.com>"]
+repository = "https://github.com/AngelMunoz/zed-fai"
 
 [settings]
 binary_path = { type = "string", optional = true, description = "Custom path to the fai executable (defaults to searching PATH)" }
@@ -22,10 +22,9 @@ languages = ["Fai"]
 
 # PROVISIONAL: Tree-sitter grammar currently lives in this repo's `grammar/`
 # subdirectory until an official `tree-sitter-fai` grammar lands in Fai itself.
-# Currently pointed at the local checkout (`file:///E:/zed-fai`) for immediate
-# Zed dev-extension testing; swap `repository` to the published GitHub URL once
-# pushed (and to upstream `tree-sitter-fai` once it lands in Fai).
+# Replace `repository`/`commit` (and drop `path` if standalone) once upstream
+# Tree-sitter support is available.
 [grammars.fai]
-repository = "file:///E:/zed-fai"
+repository = "https://github.com/AngelMunoz/zed-fai"
 commit = "37a754557f064df3f710271f3e69aaada285cc08"
 path = "grammar"
