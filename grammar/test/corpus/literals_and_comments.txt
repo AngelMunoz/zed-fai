@@ -1,0 +1,52 @@
+==================
+Comment markers inside strings and char vs type-var
+==================
+
+module EdgeCases
+
+/// A doc comment.
+//// An ordinary line comment.
+public id : 'a -> 'a
+let id x = x
+
+let tricky = "(* not a comment *) \" (* still not *) // not line"
+let ch = 'a'
+let esc = '\n'
+let uni = '\u{03BB}'
+
+---
+
+(source_file
+  (module_header
+    name: (upper_ident))
+  (doc_comment)
+  (line_comment)
+  (signature_declaration
+    visibility: (visibility_modifier)
+    name: (binding_name
+      (lower_ident))
+    type: (function_type
+      from: (type_variable)
+      to: (type_variable)))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    parameter: (lower_ident)
+    body: (lower_ident))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    body: (string_literal
+      (escape_sequence)))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    body: (char_literal))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    body: (char_literal))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    body: (char_literal)))

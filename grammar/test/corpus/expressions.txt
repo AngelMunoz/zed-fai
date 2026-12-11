@@ -1,0 +1,63 @@
+==================
+Match, arrays, records, and nested comments
+==================
+
+module Exprs
+
+(* outer (* nested *) comment *)
+let f xs =
+  match xs with
+  | [] -> [| 1, 2, 3 |]
+  | x :: _ ->
+    let r = { a = x, b = 'z' }
+    let r2 = { r with a = x + 1 }
+    [| r2.a |]
+
+---
+
+(source_file
+  (module_header
+    name: (upper_ident))
+  (block_comment)
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    parameter: (lower_ident)
+    body: (block_expression
+      (match_expression
+        scrutinee: (lower_ident)
+        (match_arm
+          pattern: (list_pattern)
+          body: (array_expression
+            (integer_literal)
+            (integer_literal)
+            (integer_literal)))
+        (match_arm
+          pattern: (cons_pattern
+            head: (lower_ident)
+            tail: (wildcard_pattern))
+          body: (block_expression
+            (local_let_statement
+              pattern: (lower_ident)
+              value: (record_expression
+                (record_field_init
+                  name: (lower_ident)
+                  value: (lower_ident))
+                (record_field_init
+                  name: (lower_ident)
+                  value: (char_literal))))
+            (local_let_statement
+              pattern: (lower_ident)
+              value: (record_update_expression
+                base: (lower_ident)
+                (record_field_init
+                  name: (lower_ident)
+                  value: (infix_expression
+                    left: (lower_ident)
+                    operator: (infix_operator
+                      (operator))
+                    right: (integer_literal)))))
+            (array_expression
+              (field_expression
+                base: (lower_ident)
+                field: (lower_ident)))))))))

@@ -1,0 +1,15 @@
+{
+  "name": "tree-sitter-fai",
+  "version": "0.1.0",
+  "description": "Provisional Tree-sitter grammar for Fai (until upstream tree-sitter-fai lands in Fai)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse"
+  },
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.8"
+  }
+}

@@ -1,0 +1,5 @@
+/target
+extension.wasm
+grammars/
+grammar/node_modules/
+grammar/build/

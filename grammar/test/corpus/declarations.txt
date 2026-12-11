@@ -1,0 +1,115 @@
+==================
+Module and public binding with effects
+==================
+
+module Hello
+
+/// Greet the world.
+public main : Runtime -> Unit / { Console }
+let main runtime =
+  let msg = "Hello, Fai!"
+  runtime.console.writeLine msg
+
+---
+
+(source_file
+  (module_header
+    name: (upper_ident))
+  (doc_comment)
+  (signature_declaration
+    visibility: (visibility_modifier)
+    name: (binding_name
+      (lower_ident))
+    type: (function_type
+      from: (qualified_type_ident
+        (upper_ident))
+      to: (qualified_type_ident
+        (upper_ident))
+      effect: (effect_annotation
+        (effect_row
+          (qualified_type_ident
+            (upper_ident))))))
+  (let_declaration
+    name: (binding_name
+      (lower_ident))
+    parameter: (lower_ident)
+    body: (block_expression
+      (local_let_statement
+        pattern: (lower_ident)
+        value: (string_literal))
+      (application_expression
+        function: (field_expression
+          base: (field_expression
+            base: (lower_ident)
+            field: (lower_ident))
+          field: (lower_ident))
+        argument: (lower_ident)))))
+
+==================
+Imports, opaque union, interface, and contracts
+==================
+
+module Collections
+
+import json.JsonDecode as JD
+
+public opaque type Option 'a =
+  | None
+  | Some 'a
+
+public interface Logger 'e =
+  log : String -> Unit / 'e
+
+example: 1 + 2 = 3
+forall xs: xs = xs
+
+---
+
+(source_file
+  (module_header
+    name: (upper_ident))
+  (import_declaration
+    path: (import_path
+      (lower_ident)
+      (upper_ident))
+    alias: (upper_ident))
+  (type_declaration
+    visibility: (visibility_modifier)
+    opaque: (opaque_modifier)
+    name: (upper_ident)
+    type_parameter: (type_variable)
+    definition: (union_type_definition
+      (variant_declaration
+        name: (upper_ident))
+      (variant_declaration
+        name: (upper_ident)
+        field: (type_variable))))
+  (interface_declaration
+    visibility: (visibility_modifier)
+    name: (upper_ident)
+    type_parameter: (type_variable)
+    (method_signature
+      name: (binding_name
+        (lower_ident))
+      type: (function_type
+        from: (qualified_type_ident
+          (upper_ident))
+        to: (qualified_type_ident
+          (upper_ident))
+        effect: (effect_annotation
+          (type_variable)))))
+  (example_declaration
+    body: (infix_expression
+      left: (infix_expression
+        left: (integer_literal)
+        operator: (infix_operator
+          (operator))
+        right: (integer_literal))
+      operator: (infix_operator)
+      right: (integer_literal)))
+  (forall_declaration
+    binder: (lower_ident)
+    body: (infix_expression
+      left: (lower_ident)
+      operator: (infix_operator)
+      right: (lower_ident))))
